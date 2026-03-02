@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>68049541 Chayoot Panya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* 1. จัดการวิดีโอให้เป็นพื้นหลังเต็มจอ */
+        #myVideo {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%; 
+            min-height: 100%;
+            z-index: -1; /* ดันไปอยู่หลังสุด */
+            object-fit: cover; /* ให้วิดีโอขยายเต็มพื้นที่ไม่บิดเบี้ยว */
+        }
+
+        /* 2. จัดฟอร์มให้อยู่ตรงกลาง */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.8); /* พื้นหลังขาวโปร่งแสง */
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+        }
+
+        /* 3. ปุ่มควบคุมด้านล่าง */
+        .video-controls {
+            position: fixed;
+            bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop muted id="myVideo">
+        <source src="204006-923133925_small.mp4.mp4" type="video/mp4">
+        </video>
+
+    <div class="content">
+        <h3>แบบฟอร์มลงทะเบียน</h3>
+        <form class="text-start">
+            <div class="mb-2">
+                <label>ชื่อ-นามสกุล:</label>
+                <input type="text" class="form-control" placeholder="กรุณากรอกชื่อ-นามสกุล">
+            </div>
+            <div class="mb-2">
+                <label>อีเมล:</label>
+                <input type="email" class="form-control" placeholder="example@domain.com">
+            </div>
+            <div class="mb-2">
+                <label>เพศ: </label>
+                <input type="radio" name="g"> ชาย <input type="radio" name="g"> หญิง
+            </div>
+            <div class="mb-3">
+                <label>ตำแหน่ง:</label>
+                <select class="form-select">
+                    <option>Manager</option>
+                    <option>Developer</option>
+                    <option>Designer</option>
+                    <option>Marketing</option>
+                </select>
+            </div>
+            <div class="text-center">
+                <button type="button" class="btn btn-primary">ลงทะเบียน</button>
+                <button type="reset" class="btn btn-danger">ล้างข้อมูล</button>
+            </div>
+        </form>
+        
+        <h1 class="mt-3">Chayoot pnaya</h1>
+    </div>
+
+    <div class="video-controls">
+        <button onclick="playVid()" class="btn btn-dark btn-sm">Play</button>
+        <button onclick="pauseVid()" class="btn btn-dark btn-sm">Stop</button>
+    </div>
+
+    <script>
+        var vid = document.getElementById("myVideo"); 
+        function playVid() { vid.play(); } 
+        function pauseVid() { vid.pause(); }
+    </script>
+
+</body>
+</html>
